@@ -228,13 +228,18 @@ export function PortfolioPage() {
                     <h3>{project.title}</h3>
                     <p className="project-summary">{project.summary}</p>
                     {project.tags?.length > 0 && <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
-                    {project.description && <details><summary>Подробнее</summary><RichText className="project-description" text={project.description} /></details>}
                     {project.project_url && (
                       <a className="project-link" href={project.project_url} target="_blank" rel="noreferrer">
                         <ExternalLink size={18} /> Открыть проект
                       </a>
                     )}
                   </div>
+                  {project.description && (
+                    <details className="project-details">
+                      <summary>Подробнее</summary>
+                      <RichText className="project-description" text={project.description} />
+                    </details>
+                  )}
                   {(project.gallery?.length > 0 || project.video_urls?.length > 0) && (
                     <div className="project-media">
                       {project.gallery?.length > 0 && <div className="gallery-strip">{project.gallery.map((url, imageIndex) => (
