@@ -7,6 +7,7 @@ import { Loading } from '../components/Loading'
 import { Reveal } from '../components/Reveal'
 import { Lightbox } from '../components/Lightbox'
 import { VideoCard } from '../components/video'
+import { RichText } from '../components/RichText'
 
 
 async function downloadPdf(url: string, title: string) {
@@ -227,7 +228,7 @@ export function PortfolioPage() {
                     <h3>{project.title}</h3>
                     <p className="project-summary">{project.summary}</p>
                     {project.tags?.length > 0 && <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
-                    {project.description && <details><summary>Подробнее</summary><p>{project.description}</p></details>}
+                    {project.description && <details><summary>Подробнее</summary><RichText className="project-description" text={project.description} /></details>}
                     {project.project_url && (
                       <a className="project-link" href={project.project_url} target="_blank" rel="noreferrer">
                         <ExternalLink size={18} /> Открыть проект
@@ -271,7 +272,7 @@ export function PortfolioPage() {
                     {item.issuer && <p>{item.issuer}</p>}
                   </div>
                   <div className="achievement-description">
-                    {item.description && <p>{item.description}</p>}
+                    {item.description && <RichText className="achievement-text" text={item.description} />}
                     <div className="achievement-actions">
                       {item.pdf_url && <button className="achievement-link achievement-download" type="button" onClick={() => void downloadPdf(item.pdf_url!, item.title)}><Download size={18} /> Скачать PDF</button>}
                       {item.link_url && <a className="achievement-link" href={item.link_url} target="_blank" rel="noreferrer"><ExternalLink size={18} /> Открыть ссылку</a>}

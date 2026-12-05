@@ -297,7 +297,7 @@ export function ProjectsEditor({ portfolio, userId, goToSections }: EditorProps 
                   <Field label="Роль"><input className="input" value={draft.role ?? ''} onChange={(event) => patch({ role: event.target.value })} /></Field>
                 </div>
                 <Field label="Короткое описание" hint="Видно сразу на карточке"><textarea className="input" rows={3} value={draft.summary ?? ''} onChange={(event) => patch({ summary: event.target.value })} /></Field>
-                <Field label="Подробное описание" hint="Раскрывается по кнопке «Подробнее»"><textarea className="input" rows={6} value={draft.description ?? ''} onChange={(event) => patch({ description: event.target.value })} /></Field>
+                <Field label="Подробное описание" hint="Раскрывается по кнопке «Подробнее». Поддерживает **жирный**, переносы строк и списки: пустая строка — новый абзац, строка с «- » — пункт списка."><textarea className="input" rows={6} value={draft.description ?? ''} onChange={(event) => patch({ description: event.target.value })} /></Field>
               </Card>
               <Card title="Изображения">
                 <ImageField label="Обложка проекта" ratio="16 / 9" userId={userId} value={draft.cover_url} onChange={(url) => patch({ cover_url: url })} hint="Картинки автоматически сжимаются при загрузке" />
@@ -422,7 +422,7 @@ export function AchievementsEditor({ portfolio, userId, goToSections }: EditorPr
                   <Field label="Организация / источник"><input className="input" value={draft.issuer ?? ''} onChange={(event) => patch({ issuer: event.target.value })} /></Field>
                   <Field label="Дата или год"><input className="input" value={draft.achievement_date ?? ''} onChange={(event) => patch({ achievement_date: event.target.value })} /></Field>
                 </div>
-                <Field label="Описание"><textarea className="input" rows={4} value={draft.description ?? ''} onChange={(event) => patch({ description: event.target.value })} /></Field>
+                <Field label="Описание" hint="Поддерживает **жирный**, переносы строк и списки: пустая строка — новый абзац, строка с «- » — пункт списка."><textarea className="input" rows={4} value={draft.description ?? ''} onChange={(event) => patch({ description: event.target.value })} /></Field>
               </Card>
               <Card title="Документ">
                 <div className="grid-2">

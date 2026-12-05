@@ -134,6 +134,16 @@ summary:hover { color: var(--accent); }
 .achievement-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 0; font-weight: 700; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 4px; background: transparent; color: inherit; }
 .achievement-link:hover { color: var(--accent); }
 .achievement-download { color: var(--portfolio-accent); }
+
+.rich-text p { margin: 0 0 .85em; line-height: 1.65; }
+.rich-text p:last-child { margin-bottom: 0; }
+.rich-text ul { margin: .15em 0 .9em; padding-left: 1.2em; }
+.rich-text ul:last-child { margin-bottom: 0; }
+.rich-text li { margin: .3em 0; line-height: 1.65; }
+.rich-text li::marker { color: var(--accent); }
+.rich-text strong { font-weight: 700; color: var(--text); }
+.project-description { margin-top: 14px; }
+.project-description p { font-size: clamp(15px, 1.2vw, 17px); }
 .upload-icons { display: flex; align-items: center; gap: 8px; }
 .portfolio-footer { padding: clamp(56px, 7vw, 110px) 5vw; border-top: 1px solid var(--line); background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 45%), var(--surface); color: var(--text); }
 .portfolio-footer h2 { font-family: 'Unbounded', sans-serif; font-weight: 600; letter-spacing: -.03em; font-size: clamp(34px, 5.4vw, 80px); line-height: 1.02; max-width: 900px; margin: 0 0 36px; }
