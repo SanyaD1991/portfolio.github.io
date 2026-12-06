@@ -54,6 +54,8 @@ export function PortfolioPage() {
   const heroRef = useRef<HTMLElement | null>(null)
   const progressRef = useRef<HTMLDivElement | null>(null)
   const sectionNavRef = useRef<HTMLDivElement | null>(null)
+  const scrollLockRef = useRef(false)
+  const scrollLockTimerRef = useRef(0)
 
   useEffect(() => {
     void (async () => {
@@ -97,6 +99,13 @@ export function PortfolioPage() {
     let frame = 0
     const updateNavigation = () => {
       cancelAnimationFrame(frame)
+      if (scrollLockRef.current) {
+        window.clearTimeout(scrollLockTimerRef.current)
+        scrollLockTimerRef.current = window.setTimeout(() => {
+          scrollLockRef.current = false
+          updateNavigation()
+        }, 150)
+      }
       frame = requestAnimationFrame(() => {
         const marker = Math.max(170, window.innerHeight * 0.3)
         let currentSection = sections[0].id
@@ -108,7 +117,7 @@ export function PortfolioPage() {
           }
         }
 
-        setActiveSectionId(currentSection)
+        if (!scrollLockRef.current) setActiveSectionId(currentSection)
 
         const hero = heroRef.current
         if (hero) {
@@ -124,6 +133,7 @@ export function PortfolioPage() {
 
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(scrollLockTimerRef.current)
       window.removeEventListener('scroll', updateNavigation)
       window.removeEventListener('resize', updateNavigation)
     }
@@ -172,6 +182,9 @@ export function PortfolioPage() {
     if (!element) return
 
     setActiveSectionId(sectionId)
+    scrollLockRef.current = true
+    window.clearTimeout(scrollLockTimerRef.current)
+    scrollLockTimerRef.current = window.setTimeout(() => { scrollLockRef.current = false }, 400)
     element.scrollIntoView({ behavior: 'smooth', block: 'start' })
     window.history.replaceState(null, '', `#section-${sectionId}`)
   }
