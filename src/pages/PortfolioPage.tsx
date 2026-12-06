@@ -312,8 +312,8 @@ export function PortfolioPage() {
       <footer className="portfolio-footer">
         <h2>Обсудим новый проект?</h2>
         <div className="portfolio-contacts">
-          {portfolio.contact_email && <a href={`mailto:${portfolio.contact_email}`}><Mail size={20} /> {portfolio.contact_email}</a>}
           {portfolio.max_url && <a href={portfolio.max_url} target="_blank" rel="noreferrer"><MaxIcon size={20} /> MAX</a>}
+          {portfolio.contact_email && <a href={`mailto:${portfolio.contact_email}`}><Mail size={20} /> {portfolio.contact_email}</a>}
         </div>
       </footer>
     </main>
