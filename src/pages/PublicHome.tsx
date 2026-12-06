@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import type { Portfolio } from '../types'
 import { Loading } from '../components/Loading'
@@ -63,6 +63,7 @@ export function PublicHome() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [showTop, setShowTop] = useState(false)
 
   useEffect(() => {
     void (async () => {
@@ -83,7 +84,14 @@ export function PublicHome() {
     })()
   }, [])
 
-  if (loading) return <main className="page"><Loading /></main>
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 700)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  if (loading) return <main className=""page""><Loading /></main>
 
   return (
     <main className="public-home">
@@ -161,6 +169,15 @@ export function PublicHome() {
           </div>
         )}
       </section>
+
+      <button
+        type="button"
+        className={`back-to-top ${showTop ? 'is-visible' : ''}`}
+        aria-label="Наверх"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      >
+        <ArrowUp size={20} />
+      </button>
     </main>
   )
 }
