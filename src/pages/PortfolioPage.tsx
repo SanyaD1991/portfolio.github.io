@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Download, ExternalLink, Mail } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Download, ExternalLink, Mail } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import type { Achievement, Portfolio, PortfolioSection, Project } from '../types'
@@ -50,6 +50,7 @@ export function PortfolioPage() {
   const [navDetached, setNavDetached] = useState(false)
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [showTop, setShowTop] = useState(false)
   const heroRef = useRef<HTMLElement | null>(null)
   const progressRef = useRef<HTMLDivElement | null>(null)
   const sectionNavRef = useRef<HTMLDivElement | null>(null)
@@ -148,6 +149,13 @@ export function PortfolioPage() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
+  }, [])
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 700)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
@@ -358,6 +366,15 @@ export function PortfolioPage() {
           {portfolio.contact_email && <a href={`mailto:${portfolio.contact_email}`}><Mail size={20} /> {portfolio.contact_email}</a>}
         </div>
       </footer>
+
+      <button
+        type="button"
+        className={ack-to-top }
+        aria-label="Наверх"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      >
+        <ArrowUp size={20} />
+      </button>
     </main>
   )
 }

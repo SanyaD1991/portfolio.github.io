@@ -176,6 +176,10 @@ summary:hover { color: var(--accent); }
 .portfolio-footer a { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; color: var(--accent); }
 .portfolio-footer a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .portfolio-contacts { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb, var(--portfolio-accent) 45%, var(--line)); border-radius: 50%; background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease, background-color .2s ease, border-color .2s ease; }
+.back-to-top:hover { background: color-mix(in srgb, var(--portfolio-accent) 16%, var(--surface)); border-color: var(--portfolio-accent); }
+.back-to-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+@media (max-width: 700px) { .back-to-top { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
 
 
 @media (max-width: 900px) {
