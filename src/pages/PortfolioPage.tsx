@@ -52,6 +52,7 @@ export function PortfolioPage() {
   const [aboutOpen, setAboutOpen] = useState(false)
   const heroRef = useRef<HTMLElement | null>(null)
   const progressRef = useRef<HTMLDivElement | null>(null)
+  const sectionNavRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     void (async () => {
@@ -149,6 +150,15 @@ export function PortfolioPage() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!activeSectionId) return
+    const nav = sectionNavRef.current
+    const active = nav?.querySelector<HTMLButtonElement>(`button[data-section-id="${activeSectionId}"]`)
+    if (!nav || !active) return
+    const left = active.offsetLeft - (nav.clientWidth - active.clientWidth) / 2
+    nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
+  }, [activeSectionId])
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(`section-${sectionId}`)
     if (!element) return
@@ -220,12 +230,13 @@ export function PortfolioPage() {
           className={`portfolio-section-nav ${navDetached ? 'is-detached' : 'is-attached'}`}
           aria-label="Навигация по разделам портфолио"
         >
-          <div className="portfolio-section-nav-inner">
+          <div className="portfolio-section-nav-inner" ref={sectionNavRef}>
             {sections.map((section, index) => {
               const isActive = activeSectionId === section.id
               return (
                 <button
                   type="button"
+                  data-section-id={section.id}
                   className={isActive ? 'is-active' : ''}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={() => scrollToSection(section.id)}
