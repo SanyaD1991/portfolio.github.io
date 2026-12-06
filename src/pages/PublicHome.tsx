@@ -8,8 +8,8 @@ import { Reveal } from '../components/Reveal'
 import { CountUp } from '../components/CountUp'
 import { HeroBackground } from '../components/HeroBackground'
 
-const roles = ['Full-Stack Unity Developer', 'Видеопродакшен · After Effects · Cinema 4D']
-const skills = ['Unity', 'C#', 'Full-Stack', 'React', 'TypeScript', 'Supabase', 'After Effects', 'Cinema 4D', 'Видеомонтаж', 'Motion design']
+const roles = ['Unity / C# разработчик полного цикла', 'AR · игры · интерактивные системы', 'Моушн-дизайн и видео: After Effects, Cinema 4D']
+const skills = ['Unity', 'C#', 'AR', 'VR', 'Интерактивные инсталляции', 'Прототипы', 'Android / iOS', 'After Effects', 'Cinema 4D', 'Моушн-дизайн']
 
 type Stats = { portfolios: number; projects: number; achievements: number }
 
