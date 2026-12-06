@@ -229,6 +229,7 @@ summary:hover { color: var(--accent); }
 .hero-word > span { display: inline-block; transform: translateY(105%); animation: wordUp .9s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) forwards; }
 .hero-word .accent { color: var(--accent); text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 45%, transparent); }
 .hero-role { margin: 0 0 34px; min-height: 1.6em; font-family: var(--mono); font-size: clamp(15px, 1.6vw, 22px); color: var(--text); }
+.hero-about { max-width: 680px; margin: 18px 0 0; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.7; color: color-mix(in srgb, var(--text) 76%, transparent); }
 .hero-role .prompt { color: var(--accent); }
 .caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 3px; vertical-align: -.16em; background: var(--accent); animation: blink 1s steps(1) infinite; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
