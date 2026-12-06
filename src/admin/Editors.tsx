@@ -31,11 +31,11 @@ function useUnsavedGuard(dirty: boolean) {
 
 /* ---------------- Основное ---------------- */
 
-type SettingsForm = Pick<Portfolio, 'name' | 'slug' | 'subtitle' | 'about' | 'cover_url' | 'contact_email' | 'is_published'>
+type SettingsForm = Pick<Portfolio, 'name' | 'slug' | 'subtitle' | 'about' | 'cover_url' | 'contact_email' | 'max_url' | 'is_published'>
 
 const pickSettings = (portfolio: Portfolio): SettingsForm => ({
   name: portfolio.name, slug: portfolio.slug, subtitle: portfolio.subtitle ?? '', about: portfolio.about ?? '',
-  cover_url: portfolio.cover_url ?? '', contact_email: portfolio.contact_email ?? '', is_published: portfolio.is_published,
+  cover_url: portfolio.cover_url ?? '', contact_email: portfolio.contact_email ?? '', max_url: portfolio.max_url ?? '', is_published: portfolio.is_published,
 })
 
 type SettingsProps = EditorProps & { onSaved: () => Promise<void>; onDeleted: () => Promise<void> }
@@ -85,6 +85,7 @@ export function SettingsEditor({ portfolio, userId, onSaved, onDeleted }: Settin
             <Field label="Адрес страницы" hint={`…/p/${draft.slug || 'адрес'}`}><input className="input" value={draft.slug} onChange={(event) => patch({ slug: slugify(event.target.value) })} required /></Field>
             <Field label="Контактный email" hint="Показывается внизу страницы"><input className="input" type="email" value={draft.contact_email ?? ''} onChange={(event) => patch({ contact_email: event.target.value })} /></Field>
           </div>
+          <Field label="Профиль MAX" hint="Ссылка на ваш профиль в мессенджере MAX"><input className="input" type="url" placeholder="https://max.ru/u/..." value={draft.max_url ?? ''} onChange={(event) => patch({ max_url: event.target.value })} /></Field>
         </Card>
         <Card title="Публикация">
           <Toggle checked={draft.is_published} onChange={(value) => patch({ is_published: value })} label="Опубликовано" hint="Выключите, чтобы скрыть портфолио с сайта: оно станет черновиком" />

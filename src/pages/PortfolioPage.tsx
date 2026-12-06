@@ -9,6 +9,16 @@ import { Lightbox } from '../components/Lightbox'
 import { VideoCard } from '../components/video'
 import { RichText } from '../components/RichText'
 
+function MaxIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7 7.5C7 5.567 8.567 4 10.5 4h3C15.433 4 17 5.567 17 7.5v3c0 1.933-1.567 3.5-3.5 3.5H11l-2.6 2.6c-.63.63-1.707.184-1.707-.707V14A3.5 3.5 0 0 1 7 10.5v-3Z" fill="currentColor" />
+      <circle cx="10.25" cy="9" r="1" fill="var(--bg, #fff)" />
+      <circle cx="13.75" cy="9" r="1" fill="var(--bg, #fff)" />
+    </svg>
+  )
+}
+
 
 async function downloadPdf(url: string, title: string) {
   try {
@@ -301,7 +311,10 @@ export function PortfolioPage() {
 
       <footer className="portfolio-footer">
         <h2>Обсудим новый проект?</h2>
-        {portfolio.contact_email && <a href={`mailto:${portfolio.contact_email}`}><Mail size={20} /> {portfolio.contact_email}</a>}
+        <div className="portfolio-contacts">
+          {portfolio.contact_email && <a href={`mailto:${portfolio.contact_email}`}><Mail size={20} /> {portfolio.contact_email}</a>}
+          {portfolio.max_url && <a href={portfolio.max_url} target="_blank" rel="noreferrer"><MaxIcon size={20} /> MAX</a>}
+        </div>
       </footer>
     </main>
   )

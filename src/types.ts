@@ -7,6 +7,7 @@ export type Portfolio = {
   about: string | null
   cover_url: string | null
   contact_email: string | null
+  max_url: string | null
   accent_color: string
   background_color: string
   text_color: string
