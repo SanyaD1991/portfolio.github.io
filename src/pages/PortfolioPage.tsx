@@ -49,6 +49,7 @@ export function PortfolioPage() {
   const [activeSectionId, setActiveSectionId] = useState('')
   const [navDetached, setNavDetached] = useState(false)
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const heroRef = useRef<HTMLElement | null>(null)
   const progressRef = useRef<HTMLDivElement | null>(null)
 
@@ -172,13 +173,43 @@ export function PortfolioPage() {
             <Link to="/" className="back-link hero-back-link"><ArrowLeft size={18} /> Все портфолио</Link>
             <div className="portfolio-hero-content">
               <span className="eyebrow">Портфолио</span>
-              <h1>{portfolio.name}</h1>
-              {(portfolio.subtitle || portfolio.about) && (
-                <div className="portfolio-hero-copy">
+              <div className="hero-layout">
+                <div className="hero-main">
+                  <h1>{portfolio.name}</h1>
                   {portfolio.subtitle && <p className="hero-subtitle">{portfolio.subtitle}</p>}
-                  {portfolio.about && <p className="portfolio-about">{portfolio.about}</p>}
+                  {(portfolio.max_url || portfolio.contact_email) && (
+                    <div className="hero-contacts">
+                      {portfolio.max_url && <a className="hero-contact primary" href={portfolio.max_url} target="_blank" rel="noreferrer"><MaxIcon size={18} /> MAX</a>}
+                      {portfolio.contact_email && <a className="hero-contact" href={`mailto:${portfolio.contact_email}`}><Mail size={18} /> {portfolio.contact_email}</a>}
+                    </div>
+                  )}
                 </div>
-              )}
+
+                {portfolio.about && (
+                  <div
+                    className={`hero-console ${aboutOpen ? 'is-open' : ''}`}
+                    onClick={() => setAboutOpen((value) => !value)}
+                    onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setAboutOpen((value) => !value) } }}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={aboutOpen}
+                    aria-label="Показать информацию обо мне"
+                  >
+                    <div className="hero-console-bar">
+                      <span className="hero-console-dots" aria-hidden="true"><i /><i /><i /></span>
+                      <span className="hero-console-title">about_me.sh</span>
+                      <span className="hero-console-hint">{aboutOpen ? 'свернуть' : 'открыть'}</span>
+                    </div>
+                    <div className="hero-console-body">
+                      <p className="hero-console-line"><span className="prompt">$</span> cat profile.txt</p>
+                      <div className={`hero-console-text ${aboutOpen ? 'is-open' : ''}`}>
+                        {portfolio.about.split('\n').map((line, index) => <p key={index}>{line || '\u00A0'}</p>)}
+                      </div>
+                      {!aboutOpen && <p className="hero-console-caret"><span className="prompt">$</span> <span className="caret" aria-hidden="true">_</span></p>}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
