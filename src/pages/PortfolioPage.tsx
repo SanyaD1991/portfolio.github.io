@@ -369,7 +369,7 @@ export function PortfolioPage() {
 
       <button
         type="button"
-        className={ack-to-top }
+        className={`back-to-top ${showTop ? 'is-visible' : ''}`}
         aria-label="Наверх"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >

@@ -83,7 +83,7 @@ export function PublicHome() {
     })()
   }, [])
 
-  if (loading) return <main className=""page""><Loading /></main>
+  if (loading) return <main className="page"><Loading /></main>
 
   return (
     <main className="public-home">
@@ -161,15 +161,6 @@ export function PublicHome() {
           </div>
         )}
       </section>
-
-      <button
-        type="button"
-        className={`back-to-top ${showTop ? 'is-visible' : ''}`}
-        aria-label="Наверх"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      >
-        <ArrowUp size={20} />
-      </button>
     </main>
   )
 }
