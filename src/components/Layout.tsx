@@ -1,9 +1,15 @@
+import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 
 export function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const isAdmin = pathname.startsWith('/admin') || pathname.startsWith('/login')
   const isPublic = !isAdmin
+
+  useEffect(() => {
+    if (hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname, hash])
 
   return (
     <div className={`app-shell is-public ${isAdmin ? 'is-admin' : ''}`}>
