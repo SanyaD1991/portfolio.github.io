@@ -102,9 +102,6 @@ export function PublicHome() {
           <p className="hero-role hero-fade" style={{ '--d': '650ms' } as React.CSSProperties}>
             <span className="prompt">&gt;</span> <Typewriter words={roles} />
           </p>
-          <p className="hero-about hero-fade" style={{ '--d': '760ms' } as React.CSSProperties}>
-            Unity / C# разработчик. Игры, AR и интерактивные инсталляции — от прототипа до релиза. Санкт-Петербург, удалённо.
-          </p>
           <div className="hero-actions hero-fade" style={{ '--d': '820ms' } as React.CSSProperties}>
             <a className="button" href="#works"><ArrowDown size={18} /> Смотреть работы</a>
             <a className="button ghost" href="https://max.ru/u/f9LHodD0cOKpAZ4uHCQxhQCt_OkU9LBCP4AX8HJch6_hkARY6UoB0QPmrJU" target="_blank" rel="noreferrer">MAX</a>
