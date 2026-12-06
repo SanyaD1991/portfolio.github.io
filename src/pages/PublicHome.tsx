@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import type { Portfolio } from '../types'
 import { Loading } from '../components/Loading'
@@ -63,7 +63,6 @@ export function PublicHome() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [showTop, setShowTop] = useState(false)
 
   useEffect(() => {
     void (async () => {
@@ -82,13 +81,6 @@ export function PublicHome() {
       const [projects, achievements] = await Promise.all([countPublished('projects'), countPublished('achievements')])
       setStats({ portfolios: list.length, projects, achievements })
     })()
-  }, [])
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 700)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   if (loading) return <main className=""page""><Loading /></main>
